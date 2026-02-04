@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game - KBS</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="quiz-page" style="background: linear-gradient(rgba(10, 10, 46, 0.95), rgba(10, 10, 46, 0.95)), url('images/banner.png') center/cover; background-attachment: fixed;">
+    <audio id="bg-music" loop>
+        <source src="audio/_Kbc_Background_Sounds_Kaun_Banega_Crorepati_Ringtone_(by Fringster.com).mp3" type="audio/mpeg">
+    </audio>
+    <audio id="correct-sound">
+        <source src="audio/correct-6033.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="wrong-sound">
+        <source src="audio/_Kbc_Wrong_Answer_Sound_Ringtone_(by Fringster.com).mp3" type="audio/mpeg">
+    </audio>
+    <audio id="thinking-sound" loop>
+        <source src="audio/_Kbc_Timer_Tik_Tik_Kbc_Clock_Ringtone_(by Fringster.com).mp3" type="audio/mpeg">
+    </audio>
+    
+    <div class="quiz-container">
+        <!-- Prize Ladder -->
+        <div class="prize-ladder">
+            <h3>Prize Ladder</h3>
+            <div id="prize-list" class="prize-list">
+                <!-- Prize amounts will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- Main Quiz Area -->
+        <div class="quiz-main">
+            <!-- Question Number and Timer -->
+            <div class="quiz-header">
+                <div class="question-info">
+                    <span id="question-number">Question 1 of 15</span>
+                </div>
+                <div class="timer-container">
+                    <div id="timer" class="timer">30</div>
+                </div>
+            </div>
+            
+            <!-- Question -->
+            <div class="question-container">
+                <div id="question-text" class="question-text">
+                    Loading question...
+                </div>
+            </div>
+            
+            <!-- Options -->
+            <div class="options-container">
+                <button class="option" data-option="A" onclick="selectOption('A')">
+                    <span class="option-label">A:</span>
+                    <span class="option-text" id="option-a"></span>
+                </button>
+                <button class="option" data-option="B" onclick="selectOption('B')">
+                    <span class="option-label">B:</span>
+                    <span class="option-text" id="option-b"></span>
+                </button>
+                <button class="option" data-option="C" onclick="selectOption('C')">
+                    <span class="option-label">C:</span>
+                    <span class="option-text" id="option-c"></span>
+                </button>
+                <button class="option" data-option="D" onclick="selectOption('D')">
+                    <span class="option-label">D:</span>
+                    <span class="option-text" id="option-d"></span>
+                </button>
+            </div>
+            
+            <!-- Lock Button -->
+            <div class="lock-container">
+                <button id="lock-btn" class="btn btn-lock" onclick="lockAnswer()" disabled>Lock Answer</button>
+                <button id="next-btn" class="btn btn-next" onclick="goToNextQuestion()" style="display: none; margin-left: 10px; background: #28a745;">Next Question →</button>
+            </div>
+        </div>
+        
+        <!-- Lifelines -->
+        <div class="lifelines-container">
+            <h3>Lifelines</h3>
+            <div class="lifelines">
+                <button id="lifeline-5050" class="lifeline" onclick="useLifeline('5050')" title="50-50">
+                    <span class="lifeline-icon" id="icon-5050-display">50:50</span>
+                </button>
+                <button id="lifeline-audience" class="lifeline" onclick="useLifeline('audience')" title="Ask the Audience">
+                    <span class="lifeline-icon" id="icon-audience-display">👥</span>
+                </button>
+                <button id="lifeline-phone" class="lifeline" onclick="useLifeline('phone')" title="Phone a Friend">
+                    <span class="lifeline-icon" id="icon-phone-display">📞</span>
+                </button>
+                <button id="lifeline-flip" class="lifeline" onclick="useLifeline('flip')" title="Flip the Question">
+                    <span class="lifeline-icon" id="icon-flip-display">🔄</span>
+                </button>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-quit" onclick="quitQuiz()">Quit Game</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Result Modal -->
+    <div id="result-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2 id="result-title">Quiz Result</h2>
+            <div id="result-message"></div>
+            <div id="result-stats"></div>
+            <button onclick="goToDashboard()" class="btn btn-primary">Back to Dashboard</button>
+        </div>
+    </div>
+    
+    <!-- Lifeline Modal -->
+    <div id="lifeline-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2 id="lifeline-title">Lifeline</h2>
+            <div id="lifeline-content"></div>
+            <button onclick="closeLifelineModal()" class="btn btn-primary">OK</button>
+        </div>
+    </div>
+    
+    <script src="js/config.js"></script>
+    <script src="js/quiz.js"></script>
+    <script>
+        // Load custom icons on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const savedIcons = localStorage.getItem('kbs_custom_icons');
+                if (savedIcons) {
+                    const icons = JSON.parse(savedIcons);
+                    document.getElementById('icon-5050-display').textContent = icons.fiftyFifty || '50:50';
+                    document.getElementById('icon-audience-display').textContent = icons.audience || '👥';
+                    document.getElementById('icon-phone-display').textContent = icons.phone || '📞';
+                    document.getElementById('icon-flip-display').textContent = icons.flip || '🔄';
+                }
+            } catch (e) {
+                console.log('Using default icons');
+            }
+        });
+    </script>
+</body>
+</html>

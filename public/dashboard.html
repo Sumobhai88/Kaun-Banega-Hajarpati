@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Dashboard - KBS</title>    <link rel="icon" href="favicon.ico" type="image/x-icon">    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+    <header class="header">
+        <div class="header-content">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <img src="images/logo.png" alt="KBS Logo" style="width: 50px; height: 50px; border-radius: 50%; box-shadow: 0 0 20px rgba(255,215,0,0.5);">
+                <h1>Kaun Banega Hajarpati</h1>
+            </div>
+            <div class="user-info">
+                <span id="user-name">Welcome, Student</span>
+                <a href="customize.html" class="btn" style="background: #f093fb; color: white; margin-right: 10px; text-decoration: none; display: inline-block;">🎨 Customize</a>
+                <button onclick="logout()" class="btn btn-logout">Logout</button>
+            </div>
+        </div>
+    </header>
+    
+    <main class="dashboard-main">
+        <div class="container">
+            <h2>Available Quizzes</h2>
+            <div id="quiz-list" class="quiz-grid">
+                <!-- Quizzes will be loaded here -->
+            </div>
+        </div>
+    </main>
+    
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

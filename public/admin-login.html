@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - KBS</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="logo-container">
+            <img src="images/logo.png" alt="KBS Logo" class="admin-logo" style="width: 150px; height: 150px; margin: 0 auto 20px; display: block; filter: drop-shadow(0 0 15px rgba(102,126,234,0.6));">
+            <h1 class="main-title">KBS Admin Panel</h1>
+        </div>
+        
+        <div class="form-container">
+            <h2>Admin Login</h2>
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <input type="text" id="admin-username" placeholder="Admin Username" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="admin-password" placeholder="Admin Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login as Admin</button>
+            </form>
+            <div class="admin-link">
+                <a href="index.html">Back to Student Login</a>
+            </div>
+        </div>
+        
+        <div id="message" class="message"></div>
+    </div>
+    
+    <script src="js/admin-auth.js"></script>
+</body>
+</html>

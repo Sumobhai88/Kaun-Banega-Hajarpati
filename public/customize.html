@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaun Banega Hajarpati - Customize</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .customize-page {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .customize-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .customize-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+        }
+        
+        .customize-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .customize-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .color-picker-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .color-picker {
+            width: 60px;
+            height: 40px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+        }
+        
+        .prize-editor {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .prize-editor-grid {
+            display: grid;
+            grid-template-columns: 80px 1fr 1fr;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .level-badge {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            text-align: center;
+            font-weight: bold;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .preview-box {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+        }
+        
+        .preview-logo {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .icon-selector {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+        }
+        
+        .icon-option {
+            padding: 15px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 1.5em;
+            transition: all 0.3s;
+        }
+        
+        .icon-option:hover {
+            border-color: #667eea;
+            transform: scale(1.1);
+        }
+        
+        .icon-option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+        
+        .save-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .btn-save {
+            background: linear-gradient(45deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-save:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(17, 153, 142, 0.4);
+        }
+        
+        .btn-reset {
+            background: #dc3545;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+        
+        .btn-preview {
+            background: #667eea;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="customize-page">
+    <div class="customize-container">
+        <h1 class="customize-title">🎨 Customize Your Quiz Platform</h1>
+        
+        <!-- Branding Section -->
+        <div class="customize-section">
+            <h3>📝 Branding & Name</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>App Name:</label>
+                    <input type="text" id="app-name" class="form-control" value="Kaun Banega Hajaepati">
+                </div>
+                <div class="form-group">
+                    <label>Short Name:</label>
+                    <input type="text" id="app-short" class="form-control" value="KBS">
+                </div>
+                <div class="form-group">
+                    <label>Logo Text:</label>
+                    <input type="text" id="logo-text" class="form-control" value="CROREPATI">
+                </div>
+                <div class="form-group">
+                    <label>Tagline:</label>
+                    <input type="text" id="tagline" class="form-control" value="Test Your Knowledge, Win Big!">
+                </div>
+            </div>
+            
+            <div class="preview-box" style="margin-top: 20px;">
+                <div class="preview-logo" id="preview-logo">CROREPATI</div>
+                <p id="preview-tagline">Test Your Knowledge, Win Big!</p>
+            </div>
+        </div>
+
+        <!-- Color Theme -->
+        <div class="customize-section">
+            <h3>🎨 Color Theme</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Primary Color:</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="color-primary" class="color-picker" value="#667eea">
+                        <span id="color-primary-value">#667eea</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Secondary Color:</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="color-secondary" class="color-picker" value="#764ba2">
+                        <span id="color-secondary-value">#764ba2</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Gold/Accent Color:</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="color-gold" class="color-picker" value="#ffd700">
+                        <span id="color-gold-value">#ffd700</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Success Color:</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="color-success" class="color-picker" value="#38ef7d">
+                        <span id="color-success-value">#38ef7d</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prize Money -->
+        <div class="customize-section">
+            <h3>💰 Prize Structure (Edit Amounts)</h3>
+            <div id="prize-editor-container">
+                <!-- Prize editors will be generated here -->
+            </div>
+        </div>
+
+        <!-- Lifeline Icons -->
+        <div class="customize-section">
+            <h3>🆘 Lifeline Icons</h3>
+            
+            <div style="margin-bottom: 30px;">
+                <label><strong>50-50 Icon:</strong></label>
+                <div class="icon-selector" id="icon-5050">
+                    <div class="icon-option" data-icon="50:50">50:50</div>
+                    <div class="icon-option" data-icon="⚖️">⚖️</div>
+                    <div class="icon-option" data-icon="½">½</div>
+                    <div class="icon-option" data-icon="➗">➗</div>
+                    <div class="icon-option" data-icon="✂️">✂️</div>
+                    <div class="icon-option" data-icon="🎯">🎯</div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <label><strong>Ask Audience Icon:</strong></label>
+                <div class="icon-selector" id="icon-audience">
+                    <div class="icon-option" data-icon="👥">👥</div>
+                    <div class="icon-option" data-icon="📊">📊</div>
+                    <div class="icon-option" data-icon="👨‍👩‍👧‍👦">👨‍👩‍👧‍👦</div>
+                    <div class="icon-option" data-icon="🗳️">🗳️</div>
+                    <div class="icon-option" data-icon="📈">📈</div>
+                    <div class="icon-option" data-icon="👫">👫</div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <label><strong>Phone a Friend Icon:</strong></label>
+                <div class="icon-selector" id="icon-phone">
+                    <div class="icon-option" data-icon="📞">📞</div>
+                    <div class="icon-option" data-icon="☎️">☎️</div>
+                    <div class="icon-option" data-icon="📱">📱</div>
+                    <div class="icon-option" data-icon="📲">📲</div>
+                    <div class="icon-option" data-icon="🤙">🤙</div>
+                    <div class="icon-option" data-icon="📞">📞</div>
+                </div>
+            </div>
+
+            <div>
+                <label><strong>Flip Question Icon:</strong></label>
+                <div class="icon-selector" id="icon-flip">
+                    <div class="icon-option" data-icon="🔄">🔄</div>
+                    <div class="icon-option" data-icon="↩️">↩️</div>
+                    <div class="icon-option" data-icon="🔁">🔁</div>
+                    <div class="icon-option" data-icon="⏭️">⏭️</div>
+                    <div class="icon-option" data-icon="⤴️">⤴️</div>
+                    <div class="icon-option" data-icon="🔀">🔀</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Settings -->
+        <div class="customize-section">
+            <h3>⚙️ Quiz Settings</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Total Questions:</label>
+                    <input type="number" id="total-questions" class="form-control" value="15" min="5" max="20">
+                </div>
+                <div class="form-group">
+                    <label>Time per Question (seconds):</label>
+                    <input type="number" id="time-limit" class="form-control" value="30" min="10" max="120">
+                </div>
+                <div class="form-group">
+                    <label>Timer Warning (seconds):</label>
+                    <input type="number" id="timer-warning" class="form-control" value="10" min="5" max="30">
+                </div>
+                <div class="form-group">
+                    <label>Currency Symbol:</label>
+                    <input type="text" id="currency" class="form-control" value="₹" maxlength="3">
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="customize-section">
+            <h3>💬 Custom Messages</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Correct Answer Message:</label>
+                    <input type="text" id="msg-correct" class="form-control" value="Sahi Jawab! 🎉">
+                </div>
+                <div class="form-group">
+                    <label>Wrong Answer Message:</label>
+                    <input type="text" id="msg-wrong" class="form-control" value="Galat Jawab! 😔">
+                </div>
+                <div class="form-group">
+                    <label>Winner Message:</label>
+                    <input type="text" id="msg-winner" class="form-control" value="🎉 You are the HAJARPATI! 🎉">
+                </div>
+                <div class="form-group">
+                    <label>Quiz Complete Message:</label>
+                    <input type="text" id="msg-complete" class="form-control" value="Quiz Complete!">
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="save-buttons">
+            <button class="btn-preview" onclick="previewChanges()">👁️ Preview</button>
+            <button class="btn-save" onclick="saveConfiguration()">💾 Save Configuration</button>
+            <button class="btn-reset" onclick="resetToDefault()">🔄 Reset to Default</button>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script>
+        // Load current configuration
+        window.addEventListener('DOMContentLoaded', () => {
+            loadConfiguration();
+            generatePrizeEditors();
+            setupColorPickers();
+            setupIconSelectors();
+        });
+
+        function loadConfiguration() {
+            document.getElementById('app-name').value = CONFIG.branding.appName;
+            document.getElementById('app-short').value = CONFIG.branding.appShortName;
+            document.getElementById('logo-text').value = CONFIG.branding.logoText;
+            document.getElementById('tagline').value = CONFIG.branding.tagline;
+            
+            document.getElementById('color-primary').value = CONFIG.colors.primary;
+            document.getElementById('color-secondary').value = CONFIG.colors.secondary;
+            document.getElementById('color-gold').value = CONFIG.colors.gold;
+            document.getElementById('color-success').value = CONFIG.colors.success;
+            
+            document.getElementById('total-questions').value = CONFIG.quiz.totalQuestions;
+            document.getElementById('time-limit').value = CONFIG.quiz.defaultTimeLimit;
+            document.getElementById('timer-warning').value = CONFIG.quiz.timerWarningAt;
+            document.getElementById('currency').value = CONFIG.currency;
+            
+            document.getElementById('msg-correct').value = CONFIG.messages.correctAnswer;
+            document.getElementById('msg-wrong').value = CONFIG.messages.wrongAnswer;
+            document.getElementById('msg-winner').value = CONFIG.messages.winner;
+            document.getElementById('msg-complete').value = CONFIG.messages.quizComplete;
+            
+            updatePreview();
+        }
+
+        function generatePrizeEditors() {
+            const container = document.getElementById('prize-editor-container');
+            container.innerHTML = '';
+            
+            CONFIG.prizeStructure.forEach((prize, index) => {
+                const editor = document.createElement('div');
+                editor.className = 'prize-editor';
+                editor.innerHTML = `
+                    <div class="prize-editor-grid">
+                        <div class="level-badge">Q${prize.level}</div>
+                        <div class="form-group" style="margin: 0;">
+                            <label>Amount:</label>
+                            <input type="number" class="prize-amount" data-level="${prize.level}" 
+                                   value="${prize.amount}" style="width: 100%; padding: 10px;">
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label>Display Label:</label>
+                            <input type="text" class="prize-label" data-level="${prize.level}" 
+                                   value="${prize.label}" style="width: 100%; padding: 10px;">
+                        </div>
+                    </div>
+                `;
+                container.appendChild(editor);
+            });
+        }
+
+        function setupColorPickers() {
+            const colorInputs = document.querySelectorAll('.color-picker');
+            colorInputs.forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const valueSpan = document.getElementById(e.target.id + '-value');
+                    if (valueSpan) {
+                        valueSpan.textContent = e.target.value;
+                    }
+                    updatePreview();
+                });
+            });
+        }
+
+        function setupIconSelectors() {
+            const selectors = document.querySelectorAll('.icon-selector');
+            selectors.forEach(selector => {
+                const options = selector.querySelectorAll('.icon-option');
+                options.forEach(option => {
+                    option.addEventListener('click', () => {
+                        options.forEach(opt => opt.classList.remove('selected'));
+                        option.classList.add('selected');
+                    });
+                });
+                // Select first option by default
+                if (options[0]) options[0].classList.add('selected');
+            });
+        }
+
+        function updatePreview() {
+            const logoText = document.getElementById('logo-text').value;
+            const tagline = document.getElementById('tagline').value;
+            const primaryColor = document.getElementById('color-primary').value;
+            const secondaryColor = document.getElementById('color-secondary').value;
+            
+            document.getElementById('preview-logo').textContent = logoText;
+            document.getElementById('preview-tagline').textContent = tagline;
+            
+            const logo = document.getElementById('preview-logo');
+            logo.style.background = `linear-gradient(45deg, ${primaryColor}, ${secondaryColor})`;
+            logo.style.webkitBackgroundClip = 'text';
+            logo.style.backgroundClip = 'text';
+            logo.style.webkitTextFillColor = 'transparent';
+        }
+
+        function saveConfiguration() {
+            const config = {
+                branding: {
+                    appName: document.getElementById('app-name').value,
+                    appShortName: document.getElementById('app-short').value,
+                    logoText: document.getElementById('logo-text').value,
+                    tagline: document.getElementById('tagline').value
+                },
+                colors: {
+                    primary: document.getElementById('color-primary').value,
+                    secondary: document.getElementById('color-secondary').value,
+                    gold: document.getElementById('color-gold').value,
+                    success: document.getElementById('color-success').value
+                },
+                quiz: {
+                    totalQuestions: parseInt(document.getElementById('total-questions').value),
+                    defaultTimeLimit: parseInt(document.getElementById('time-limit').value),
+                    timerWarningAt: parseInt(document.getElementById('timer-warning').value)
+                },
+                currency: document.getElementById('currency').value,
+                messages: {
+                    correctAnswer: document.getElementById('msg-correct').value,
+                    wrongAnswer: document.getElementById('msg-wrong').value,
+                    winner: document.getElementById('msg-winner').value,
+                    quizComplete: document.getElementById('msg-complete').value
+                },
+                prizeStructure: [],
+                lifelines: {}
+            };
+            
+            // Collect prize data
+            document.querySelectorAll('.prize-amount').forEach((input, index) => {
+                const level = parseInt(input.dataset.level);
+                const label = document.querySelector(`.prize-label[data-level="${level}"]`).value;
+                config.prizeStructure.push({
+                    level: level,
+                    amount: parseInt(input.value),
+                    label: label
+                });
+            });
+            
+            // Collect lifeline icons
+            const icons = {
+                fiftyFifty: document.querySelector('#icon-5050 .selected')?.dataset.icon || '50:50',
+                audience: document.querySelector('#icon-audience .selected')?.dataset.icon || '👥',
+                phone: document.querySelector('#icon-phone .selected')?.dataset.icon || '📞',
+                flip: document.querySelector('#icon-flip .selected')?.dataset.icon || '🔄'
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('kbs_custom_config', JSON.stringify(config));
+            localStorage.setItem('kbs_custom_icons', JSON.stringify(icons));
+            
+            alert('✅ Configuration saved successfully!\n\nYour changes will be applied to the quiz.');
+        }
+
+        function previewChanges() {
+            saveConfiguration();
+            window.open('quiz.html', '_blank');
+        }
+
+        function resetToDefault() {
+            if (confirm('Are you sure you want to reset to default configuration?')) {
+                localStorage.removeItem('kbs_custom_config');
+                localStorage.removeItem('kbs_custom_icons');
+                location.reload();
+            }
+        }
+
+        // Update preview on input changes
+        document.getElementById('logo-text').addEventListener('input', updatePreview);
+        document.getElementById('tagline').addEventListener('input', updatePreview);
+    </script>
+</body>
+</html>
